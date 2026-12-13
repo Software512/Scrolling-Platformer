@@ -120,8 +120,8 @@ document.getElementById("leaveWinScreen").addEventListener("click", () => {
     mode = -1;
     document.getElementById("winScreen").style.display = "none";
     document.getElementById("mainMenu").style.display = "";
-    level = { objects: [{ x: 0, y: -5, type: "dirt" }] };;
-    originalLevel = { objects: [{ x: 0, y: -5, type: "dirt" }] };
+    level = { objects: [{ x: 0, y: -5, type: "grass" }] };;
+    originalLevel = { objects: [{ x: 0, y: -5, type: "grass" }] };
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 });
 
@@ -416,6 +416,7 @@ function placeTile() {
                                 currentTile == "eraser" ||
                                 currentTile == "spike" ||
                                 currentTile == "lava" ||
+                                currentTile == "ceiling-spike" ||
                                 currentTile == "enemy"
                             ))
                     ) {
@@ -436,6 +437,7 @@ function placeTile() {
                         currentTile == "coin" ||
                         currentTile == "spike" ||
                         currentTile == "lava" ||
+                        currentTile == "ceiling-spike" ||
                         currentTile == "enemy"
                     )
                 )
@@ -593,7 +595,7 @@ function gameLoop() {
             }
         }
         for (wall of level.objects) {
-            if (wall.type != "enemy" && Math.abs(x - wall.x) > 10 && Math.abs(y - wall.y) > 10) {
+            if (wall.type != "enemy" && Math.abs(x - wall.x) > 10 || Math.abs(y - wall.y) > 10) {
                 continue;
             }
             if (wall.type == "dirt" || wall.type == "grass" || wall.type == "stone") {
@@ -796,7 +798,7 @@ function gameLoop() {
     ctx.globalAlpha = 1;
     ctx.fillRect(width / 2 - height / 40, height * 0.485, height / 25, height / 25);
     for (wall of level.objects) {
-        if (Math.abs(x - wall.x) > 40 && Math.abs(y - wall.y) > 60) {
+        if (Math.abs(x - wall.x) > 70 || Math.abs(y - wall.y) > 55) {
             continue;
         }
         if (wall.type == "lava") {
